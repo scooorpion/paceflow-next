@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, Mail, Book } from "lucide-react";
+import { ArrowLeft, Mail, Book, MoveUpRight } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 
 export default function SupportPage() {
@@ -29,7 +29,10 @@ export default function SupportPage() {
                         <p className="text-slate-600 dark:text-slate-400 mb-6">
                             {t('support_doc_desc')}
                         </p>
-                        <span className="text-indigo-600 dark:text-indigo-400 font-semibold cursor-not-allowed opacity-50">{t('coming_soon')}</span>
+                        <Link href="/docs" className="inline-flex items-center text-indigo-600 dark:text-indigo-400 font-bold hover:underline group">
+                            {t('btn_view_doc')}
+                            <MoveUpRight className="w-4 h-4 ml-1 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                        </Link>
                     </div>
 
                     <div className="bg-gray-50 dark:bg-gray-900 p-8 rounded-3xl border border-gray-100 dark:border-gray-800">
