@@ -58,7 +58,7 @@ export default function Navbar() {
                             )}
                         </div>
 
-                        <a href="/#download" className="bg-black dark:bg-white text-white dark:text-black px-4 py-2 rounded-full text-sm font-semibold hover:bg-gray-800 dark:hover:bg-gray-200 transition-transform transform hover:scale-105">
+                        <a href="https://apps.apple.com/us/app/pace-flow/id6756962228" target="_blank" rel="noopener noreferrer" className="bg-black dark:bg-white text-white dark:text-black px-4 py-2 rounded-full text-sm font-semibold hover:bg-gray-800 dark:hover:bg-gray-200 transition-transform transform hover:scale-105">
                             {t('nav_download')}
                         </a>
                     </div>
@@ -89,7 +89,7 @@ export default function Navbar() {
                             </div>
                         </div>
 
-                        <a href="/#download" className="block px-3 py-3 mt-4 text-center rounded-lg text-base font-bold bg-indigo-600 text-white">
+                        <a href="https://apps.apple.com/us/app/pace-flow/id6756962228" target="_blank" rel="noopener noreferrer" className="block px-3 py-3 mt-4 text-center rounded-lg text-base font-bold bg-indigo-600 text-white">
                             {t('nav_download')}
                         </a>
                     </div>

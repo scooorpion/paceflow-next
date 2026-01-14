@@ -147,7 +147,7 @@ export default function PrivacyPage() {
                         <h2 className="text-2xl font-bold text-black dark:text-white mb-4">{t('priv_contact_title')}</h2>
                         <p>
                             If you have any questions about this Privacy Policy or our privacy practices, please contact us
-                            at: <a href="mailto:hithermaker@gmail.com" className="text-indigo-600 dark:text-indigo-400 hover:underline font-bold">hithermaker@gmail.com</a>
+                            at: <a href="mailto:scooomaker@outlook.com" className="text-indigo-600 dark:text-indigo-400 hover:underline font-bold">scooomaker@outlook.com</a>
                         </p>
                     </section>
 

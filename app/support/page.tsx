@@ -40,8 +40,8 @@ export default function SupportPage() {
                         <p className="text-slate-600 dark:text-slate-400 mb-6">
                             {t('support_contact_desc')}
                         </p>
-                        <a href="mailto:hithermaker@gmail.com" className="inline-flex items-center text-blue-600 dark:text-blue-400 font-bold hover:underline">
-                            hithermaker@gmail.com
+                        <a href="mailto:scooomaker@outlook.com" className="inline-flex items-center text-blue-600 dark:text-blue-400 font-bold hover:underline">
+                            scooomaker@outlook.com
                         </a>
                     </div>
                 </div>
