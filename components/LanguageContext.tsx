@@ -78,7 +78,7 @@ const translations: Record<Language, Translations> = {
         support_title: '支持中心',
         support_subtitle: '我们在这里帮助您掌控您的节奏。',
         support_doc_title: '使用文档',
-        support_doc_desc: '浏览我们详细的指南，了解如何使用多钱包、预算结转等功能。',
+        support_doc_desc: '浏览我们详细的指南，了解如何使用多钱包、自定义每日预算等功能。',
         coming_soon: '即将推出',
         support_contact_desc: '有具体问题或发现了 bug？直接给我们的支持团队发邮件。'
     },
@@ -151,7 +151,7 @@ const translations: Record<Language, Translations> = {
         support_title: '支持中心',
         support_subtitle: '我們在這裡幫助您掌控您的節奏。',
         support_doc_title: '使用文檔',
-        support_doc_desc: '瀏覽我們詳細的指南，瞭解如何使用多錢包、預算結轉等功能。',
+        support_doc_desc: '瀏覽我們詳細的指南，瞭解如何使用多錢包、自定義每日預算等功能。',
         coming_soon: '即將推出',
         support_contact_desc: '有具體問題或發現了 bug？直接給我們的支持團隊發郵件。'
     },
@@ -224,7 +224,7 @@ const translations: Record<Language, Translations> = {
         support_title: 'Support Center',
         support_subtitle: 'We are here to help you master your pace.',
         support_doc_title: 'Documentation',
-        support_doc_desc: 'Browse our detailed guides to learn how to use features like Multi-Wallet, Budget Rollover, and more.',
+        support_doc_desc: 'Browse our detailed guides to learn how to use features like Multi-Wallet, Custom Daily Budget, and more.',
         coming_soon: 'Coming Soon',
         support_contact_desc: 'Have a specific question or found a bug? Email our support team directly.'
     }
