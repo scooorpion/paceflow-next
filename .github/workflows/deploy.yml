@@ -1,0 +1,70 @@
+name: Deploy Pace Flow
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: paceflow-production
+  cancel-in-progress: true
+
+env:
+  DEPLOY_HOST: 124.221.155.57
+  DEPLOY_USER: ubuntu
+  DEPLOY_STAGE_DIR: /home/ubuntu/paceflow-out
+  DEPLOY_WEB_ROOT: /var/www/paceflow
+
+jobs:
+  deploy:
+    name: Build and deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build static site
+        run: npm run build
+
+      - name: Install SSH key
+        shell: bash
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.PACEFLOW_SSH_PRIVATE_KEY }}" > ~/.ssh/paceflow_deploy_key
+          chmod 600 ~/.ssh/paceflow_deploy_key
+          printf '%s\n' '124.221.155.57 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGiKeFP7KLBrmXP+LZuPjA4DdKxHDPaRw+V4SQJ7i4i1' > ~/.ssh/known_hosts
+
+      - name: Upload static files
+        shell: bash
+        run: |
+          set -euo pipefail
+          rsync -az --delete \
+            -e "ssh -i ~/.ssh/paceflow_deploy_key -o IdentitiesOnly=yes" \
+            out/ "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_STAGE_DIR}/"
+
+      - name: Publish on server
+        shell: bash
+        run: |
+          set -euo pipefail
+          ssh -i ~/.ssh/paceflow_deploy_key -o IdentitiesOnly=yes "${DEPLOY_USER}@${DEPLOY_HOST}" \
+            "set -euo pipefail
+             sudo mkdir -p '${DEPLOY_WEB_ROOT}'
+             sudo rsync -a --delete '${DEPLOY_STAGE_DIR}/' '${DEPLOY_WEB_ROOT}/'
+             sudo chown -R root:root '${DEPLOY_WEB_ROOT}'
+             sudo caddy validate --config /etc/caddy/Caddyfile
+             sudo systemctl reload caddy"
