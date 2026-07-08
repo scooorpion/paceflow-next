@@ -1,6 +1,6 @@
 # Pace Flow 用户指南
 
-[![Download on the App Store](https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg)](https://apps.apple.com/us/app/pace-flow/id6756962228)
+[![Download on the App Store](https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg)](https://apps.apple.com/cn/app/pace-flow/id6756962228)
 
 **Pace** 是一款极简主义与理想主义的个人财务追踪应用，它不强迫你做繁琐的审计员，而是让你成为财务健康的航行者。我们通过直观的 **“海浪 (Waves)”** 与 **“节奏 (Pace)”**，帮你找回对金钱的掌控感。
 

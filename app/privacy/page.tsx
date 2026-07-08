@@ -1,8 +1,7 @@
 
 "use client";
 
-import Link from "next/link";
-import { ArrowLeft, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 
 export default function PrivacyPage() {
@@ -20,15 +19,24 @@ export default function PrivacyPage() {
                 <div className="space-y-12 text-slate-600 dark:text-slate-300">
                     <section>
                         <h2 className="text-2xl font-bold text-black dark:text-white mb-4">{t('priv_intro_title')}</h2>
+                        <p className="mb-4">
+                            Welcome to Pace Flow (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;). We are committed to protecting your privacy.
+                            Pace Flow is an offline-first application — we operate no developer servers and do not
+                            collect your budgeting data. Your budgeting data is stored on your device.
+                        </p>
                         <p>
-                            Welcome to Pace Flow ("we," "our," or "us"). We are committed to protecting your privacy. Pace Flow is a 100% offline application — we have no servers, no backend, and no internet connectivity whatsoever. All your data exists only on your device and never leaves it.
+                            Some optional features require an internet connection, including in-app purchases via Apple
+                            StoreKit, opening external links, reverse geocoding for currency suggestion, and exchange-rate
+                            updates from a third-party exchange-rate provider.
                         </p>
                     </section>
 
                     <section>
                         <h2 className="text-2xl font-bold text-black dark:text-white mb-4">{t('priv_data_title')}</h2>
                         <p className="mb-4">
-                            Pace Flow does not collect, transmit, or store any of your data on external servers. All information stays on your device. Here's how we use data locally:
+                            Pace Flow does not collect, transmit, or store your budgeting data on developer servers.
+                            Transaction records, budgets, wallets, notes, and amounts stay on your device. Here&apos;s how
+                            the app uses data:
                         </p>
 
                         <div className="space-y-6">
@@ -37,9 +45,20 @@ export default function PrivacyPage() {
                                 <ul className="list-disc pl-5 space-y-1 text-sm">
                                     <li><strong>Purpose:</strong> Detect your local currency when adding transactions</li>
                                     <li><strong>How it works:</strong> Used once in real-time, then immediately discarded</li>
-                                    <li><strong>Storage:</strong> NEVER stored, NEVER uploaded — we have no servers</li>
-                                    <li><strong>Network:</strong> No internet connection is made — location is processed 100% locally</li>
+                                    <li><strong>Storage:</strong> Not stored by us</li>
+                                    <li><strong>Network:</strong> Apple may process location for reverse geocoding to determine your region; we do not send it to our servers (we have none)</li>
                                     <li><strong>Control:</strong> You can enable or disable this in Settings anytime</li>
+                                </ul>
+                            </div>
+
+                            <div className="bg-gray-50 dark:bg-white/5 p-6 rounded-2xl border border-gray-100 dark:border-white/10">
+                                <h3 className="font-bold text-black dark:text-white mb-2">Exchange Rate Requests</h3>
+                                <ul className="list-disc pl-5 space-y-1 text-sm">
+                                    <li><strong>Purpose:</strong> Keep currency conversion rates current</li>
+                                    <li><strong>How it works:</strong> The app may request exchange rates from a third-party exchange-rate provider</li>
+                                    <li><strong>Data sent:</strong> Currency codes required for the rate request, such as base CNY and supported quote currencies</li>
+                                    <li><strong>Data not sent:</strong> Your transactions, budgets, wallet names, notes, amounts, or account data</li>
+                                    <li><strong>Fallback:</strong> If the request fails, Pace Flow uses locally cached or built-in exchange rates</li>
                                 </ul>
                             </div>
 
@@ -47,7 +66,7 @@ export default function PrivacyPage() {
                                 <h3 className="font-bold text-black dark:text-white mb-2">Transaction Records</h3>
                                 <ul className="list-disc pl-5 space-y-1 text-sm">
                                     <li><strong>Purpose:</strong> Store your expense and income records</li>
-                                    <li><strong>Storage:</strong> Stored 100% locally on your device using Apple's secure frameworks</li>
+                                    <li><strong>Storage:</strong> Stored 100% locally on your device using Apple&apos;s secure frameworks</li>
                                     <li><strong>Network:</strong> NEVER uploaded anywhere — we have no servers to upload to</li>
                                     <li><strong>Control:</strong> Delete the app to permanently remove all data</li>
                                 </ul>
@@ -77,7 +96,7 @@ export default function PrivacyPage() {
                             </li>
                             <li className="flex items-center text-red-500 dark:text-red-400 font-medium">
                                 <X className="w-5 h-5 mr-2" />
-                                No data shared with third parties
+                                No budgeting data shared with third parties
                             </li>
                             <li className="flex items-center text-red-500 dark:text-red-400 font-medium">
                                 <X className="w-5 h-5 mr-2" />
@@ -85,7 +104,7 @@ export default function PrivacyPage() {
                             </li>
                             <li className="flex items-center text-red-500 dark:text-red-400 font-medium">
                                 <X className="w-5 h-5 mr-2" />
-                                No internet connection required to use the app
+                                No internet connection required for core budgeting features
                             </li>
                         </ul>
                     </section>
@@ -96,20 +115,24 @@ export default function PrivacyPage() {
                             Pace Flow offers optional in-app purchases (subscriptions and lifetime access). All payment
                             processing is handled entirely by Apple through the App Store. We do not have access to your
                             payment information, credit card details, or billing address. For information about how Apple
-                            handles your payment data, please refer to Apple's Privacy Policy.
+                            handles your payment data, please refer to Apple&apos;s Privacy Policy.
                         </p>
                     </section>
 
                     <section>
                         <h2 className="text-2xl font-bold text-black dark:text-white mb-4">{t('priv_storage_title')}</h2>
                         <p className="mb-4">
-                            All your data is stored locally on your device using Apple's secure data storage frameworks
-                            (SwiftData). Your data is protected by your device's built-in security features, including Face
+                            All your data is stored locally on your device using Apple&apos;s secure data storage frameworks
+                            (SwiftData). Your data is protected by your device&apos;s built-in security features, including Face
                             ID, Touch ID, or passcode protection.
                         </p>
                         <p className="bg-indigo-50 dark:bg-indigo-900/20 p-4 rounded-xl text-indigo-800 dark:text-indigo-200 font-medium border border-indigo-100 dark:border-indigo-800">
-                            Because Pace Flow has no servers and makes no network connections, there is zero risk of data
-                            breaches from our side — we simply have no way to access your data.
+                            Because Pace Flow has no developer servers, we do not receive your budgeting data. Optional
+                            Apple services (for example, StoreKit purchases or reverse geocoding) may make network
+                            connections to Apple. Exchange-rate updates may make network connections to a third-party
+                            exchange-rate provider. These requests do not include your budgeting data, but the service
+                            provider and its infrastructure may process standard network information needed to serve the
+                            request, such as IP address, request time, and request metadata.
                         </p>
                     </section>
 
@@ -118,7 +141,7 @@ export default function PrivacyPage() {
                         <p className="mb-4">Since all data is stored locally on your device:</p>
                         <ul className="list-disc pl-5 space-y-2 mb-4">
                             <li>To delete all data: Simply delete the Pace Flow app from your device</li>
-                            <li>To delete specific records: Use the app's built-in delete function</li>
+                            <li>To delete specific records: Use the app&apos;s built-in delete function</li>
                         </ul>
                         <p>
                             We do not retain any copies of your data, so once deleted from your device, it is permanently
@@ -130,7 +153,7 @@ export default function PrivacyPage() {
                         <h2 className="text-2xl font-bold text-black dark:text-white mb-4">{t('priv_kids_title')}</h2>
                         <p>
                             Pace Flow does not collect any personal information from any users, including children. Since
-                            the app works entirely offline with no data collection, it is safe for users of all ages.
+                            the app does not require accounts or collect personal data, it is safe for users of all ages.
                         </p>
                     </section>
 
@@ -138,7 +161,7 @@ export default function PrivacyPage() {
                         <h2 className="text-2xl font-bold text-black dark:text-white mb-4">{t('priv_changes_title')}</h2>
                         <p>
                             We may update this Privacy Policy from time to time. Any changes will be reflected with an
-                            updated "Last updated" date at the top of this policy. We encourage you to review this policy
+                            updated &quot;Last updated&quot; date at the top of this policy. We encourage you to review this policy
                             periodically.
                         </p>
                     </section>

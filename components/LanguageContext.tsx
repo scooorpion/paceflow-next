@@ -1,8 +1,8 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import { createContext, useContext, useState, useSyncExternalStore, ReactNode } from 'react';
 
-type Language = 'zh-CN' | 'zh-TW' | 'en';
+export type Language = 'zh-CN' | 'zh-TW' | 'en';
 
 type Translations = {
     [key: string]: string;
@@ -62,7 +62,7 @@ const translations: Record<Language, Translations> = {
         lang_settings: '语言设置',
 
         /* Privacy Headers */
-        priv_updated: '最后更新：2025年12月27日',
+        priv_updated: '最后更新：2026年7月6日',
         priv_intro_title: '1. 简介',
         priv_data_title: '2. 数据使用',
         priv_not_collect_title: '3. 我们不收集的信息',
@@ -136,7 +136,7 @@ const translations: Record<Language, Translations> = {
         lang_settings: '語言設置',
 
         /* Privacy Headers */
-        priv_updated: '最後更新：2025年12月27日',
+        priv_updated: '最後更新：2026年7月6日',
         priv_intro_title: '1. 簡介',
         priv_data_title: '2. 數據使用',
         priv_not_collect_title: '3. 我們不收集的信息',
@@ -210,7 +210,7 @@ const translations: Record<Language, Translations> = {
         lang_settings: 'Language',
 
         /* Privacy Headers */
-        priv_updated: 'Last updated: December 27, 2025',
+        priv_updated: 'Last updated: July 6, 2026',
         priv_intro_title: '1. Introduction',
         priv_data_title: '2. Data Usage',
         priv_not_collect_title: '3. Information We Do NOT Collect',
@@ -241,43 +241,41 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-    const [language, setLanguage] = useState<Language>('zh-CN');
-    const [mounted, setMounted] = useState(false);
+function detectBrowserLanguage(): Language {
+    if (typeof navigator === 'undefined') {
+        return 'zh-CN';
+    }
 
-    useEffect(() => {
-        setMounted(true);
-        // Auto-detect language
-        const userLang = navigator.language.toLowerCase();
-        if (userLang.includes('zh-hk') || userLang.includes('zh-tw')) {
-            setLanguage('zh-TW');
-        } else if (userLang.includes('zh')) {
-            setLanguage('zh-CN');
-        } else {
-            setLanguage('en');
-        }
-    }, []);
+    const userLang = navigator.language.toLowerCase();
+    if (userLang.includes('zh-hk') || userLang.includes('zh-tw')) {
+        return 'zh-TW';
+    }
+    if (userLang.includes('zh')) {
+        return 'zh-CN';
+    }
+    return 'en';
+}
+
+function subscribeToLanguageChanges() {
+    return () => {};
+}
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+    const browserLanguage = useSyncExternalStore<Language>(
+        subscribeToLanguageChanges,
+        detectBrowserLanguage,
+        () => 'zh-CN',
+    );
+    const [selectedLanguage, setLanguage] = useState<Language | null>(null);
+    const language = selectedLanguage ?? browserLanguage;
 
     const t = (key: string) => {
         return translations[language][key] || key;
     };
 
-    if (!mounted) {
-        // Optional: return null or a loader if strict consistency is needed, 
-        // but for SEO we want to render content. 
-        // We will render with default language to avoid context missing error.
-        // We just skip the specific 'mounted' check that removes the provider.
-    }
-
     return (
         <LanguageContext.Provider value={{ language, setLanguage, t }}>
             {children}
-            {/* Prevent flash of wrong language content by hiding querying elements until mounted? 
-                No, for SEO we render default. 
-                Hydration mismatch might occur, we can suppress it on specific text if needed, 
-                or just accept it. To fix hydration mismatch properly requires 
-                rendering nothing until mounted OR using the same default as server. 
-            */}
         </LanguageContext.Provider>
     );
 }
