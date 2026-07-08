@@ -1,26 +1,23 @@
 "use client";
 
 import { useLanguage } from "@/components/LanguageContext";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { Menu, Globe, X } from "lucide-react";
 import clsx from "clsx";
+import { getAppStoreUrl } from "@/components/appStoreLinks";
 
 export default function Navbar() {
     const { language, setLanguage, t } = useLanguage();
-    const [mounted, setMounted] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
-
-    useEffect(() => setMounted(true), []);
-
-    if (!mounted) return null;
 
     const toggleLanguage = (lang: 'zh-CN' | 'zh-TW' | 'en') => {
         setLanguage(lang);
         setIsLangMenuOpen(false);
         setIsMobileMenuOpen(false); // Close mobile menu if open
     };
+    const appStoreUrl = getAppStoreUrl(language);
 
     return (
         <nav className="fixed top-0 left-0 right-0 w-full z-50 bg-white/80 dark:bg-black/70 backdrop-blur-xl border-b border-gray-100 dark:border-gray-800 transition-all duration-300">
@@ -35,10 +32,10 @@ export default function Navbar() {
 
                     {/* Desktop Menu */}
                     <div className="hidden md:flex items-center space-x-8">
-                        <a href="/#features" className="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-black dark:hover:text-white transition-colors">{t('nav_features')}</a>
-                        <a href="/#use-cases" className="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-black dark:hover:text-white transition-colors">{t('nav_usecases')}</a>
+                        <Link href="/#features" className="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-black dark:hover:text-white transition-colors">{t('nav_features')}</Link>
+                        <Link href="/#use-cases" className="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-black dark:hover:text-white transition-colors">{t('nav_usecases')}</Link>
                         {/* Note: changed href to /#gallery to support navigation from other pages */}
-                        <a href="/#gallery" className="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-black dark:hover:text-white transition-colors">{t('nav_gallery')}</a>
+                        <Link href="/#gallery" className="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-black dark:hover:text-white transition-colors">{t('nav_gallery')}</Link>
 
                         {/* Language Toggle */}
                         <div className="relative group">
@@ -58,7 +55,7 @@ export default function Navbar() {
                             )}
                         </div>
 
-                        <a href="https://apps.apple.com/us/app/pace-flow/id6756962228" target="_blank" rel="noopener noreferrer" className="bg-black dark:bg-white text-white dark:text-black px-4 py-2 rounded-full text-sm font-semibold hover:bg-gray-800 dark:hover:bg-gray-200 transition-transform transform hover:scale-105">
+                        <a href={appStoreUrl} target="_blank" rel="noopener noreferrer" className="bg-black dark:bg-white text-white dark:text-black px-4 py-2 rounded-full text-sm font-semibold hover:bg-gray-800 dark:hover:bg-gray-200 transition-transform transform hover:scale-105">
                             {t('nav_download')}
                         </a>
                     </div>
@@ -76,9 +73,9 @@ export default function Navbar() {
             {isMobileMenuOpen && (
                 <div className="md:hidden bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 absolute w-full shadow-2xl animate-in slide-in-from-top-5">
                     <div className="px-4 pt-2 pb-6 space-y-2">
-                        <a href="/#features" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-3 rounded-lg text-base font-medium text-slate-700 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-gray-800">{t('nav_features')}</a>
-                        <a href="/#use-cases" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-3 rounded-lg text-base font-medium text-slate-700 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-gray-800">{t('nav_usecases')}</a>
-                        <a href="/#gallery" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-3 rounded-lg text-base font-medium text-slate-700 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-gray-800">{t('nav_gallery')}</a>
+                        <Link href="/#features" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-3 rounded-lg text-base font-medium text-slate-700 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-gray-800">{t('nav_features')}</Link>
+                        <Link href="/#use-cases" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-3 rounded-lg text-base font-medium text-slate-700 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-gray-800">{t('nav_usecases')}</Link>
+                        <Link href="/#gallery" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-3 rounded-lg text-base font-medium text-slate-700 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-gray-800">{t('nav_gallery')}</Link>
 
                         <div className="py-2 border-t border-gray-100 dark:border-gray-800 mt-2">
                             <p className="px-3 text-xs text-slate-400 uppercase tracking-wider mb-2">{t('lang_settings')}</p>
@@ -89,7 +86,7 @@ export default function Navbar() {
                             </div>
                         </div>
 
-                        <a href="https://apps.apple.com/us/app/pace-flow/id6756962228" target="_blank" rel="noopener noreferrer" className="block px-3 py-3 mt-4 text-center rounded-lg text-base font-bold bg-indigo-600 text-white">
+                        <a href={appStoreUrl} target="_blank" rel="noopener noreferrer" className="block px-3 py-3 mt-4 text-center rounded-lg text-base font-bold bg-indigo-600 text-white">
                             {t('nav_download')}
                         </a>
                     </div>
