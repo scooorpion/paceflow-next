@@ -27,7 +27,8 @@ export default function PrivacyPage() {
                         <p>
                             Some optional features require an internet connection, including in-app purchases via Apple
                             StoreKit, opening external links, reverse geocoding for currency suggestion, and exchange-rate
-                            updates from a third-party exchange-rate provider.
+                            updates from a third-party exchange-rate provider. This website also uses Google Analytics
+                            to understand aggregate website traffic.
                         </p>
                     </section>
 
@@ -63,6 +64,17 @@ export default function PrivacyPage() {
                             </div>
 
                             <div className="bg-gray-50 dark:bg-white/5 p-6 rounded-2xl border border-gray-100 dark:border-white/10">
+                                <h3 className="font-bold text-black dark:text-white mb-2">Website Analytics</h3>
+                                <ul className="list-disc pl-5 space-y-1 text-sm">
+                                    <li><strong>Purpose:</strong> Understand aggregate traffic and usage of this website</li>
+                                    <li><strong>Provider:</strong> Google Analytics</li>
+                                    <li><strong>Data sent:</strong> Standard website analytics signals, such as page views, browser/device information, approximate location, and referral information</li>
+                                    <li><strong>Data not sent:</strong> Your transactions, budgets, wallet names, notes, amounts, or account data</li>
+                                    <li><strong>Control:</strong> You can use browser settings, content blockers, or Google&apos;s analytics opt-out tools to limit analytics</li>
+                                </ul>
+                            </div>
+
+                            <div className="bg-gray-50 dark:bg-white/5 p-6 rounded-2xl border border-gray-100 dark:border-white/10">
                                 <h3 className="font-bold text-black dark:text-white mb-2">Transaction Records</h3>
                                 <ul className="list-disc pl-5 space-y-1 text-sm">
                                     <li><strong>Purpose:</strong> Store your expense and income records</li>
@@ -92,7 +104,7 @@ export default function PrivacyPage() {
                             </li>
                             <li className="flex items-center text-red-500 dark:text-red-400 font-medium">
                                 <X className="w-5 h-5 mr-2" />
-                                No usage analytics or tracking
+                                No in-app usage analytics or budgeting activity tracking
                             </li>
                             <li className="flex items-center text-red-500 dark:text-red-400 font-medium">
                                 <X className="w-5 h-5 mr-2" />
@@ -130,9 +142,10 @@ export default function PrivacyPage() {
                             Because Pace Flow has no developer servers, we do not receive your budgeting data. Optional
                             Apple services (for example, StoreKit purchases or reverse geocoding) may make network
                             connections to Apple. Exchange-rate updates may make network connections to a third-party
-                            exchange-rate provider. These requests do not include your budgeting data, but the service
-                            provider and its infrastructure may process standard network information needed to serve the
-                            request, such as IP address, request time, and request metadata.
+                            exchange-rate provider. Website visits may make network connections to Google Analytics.
+                            These requests do not include your budgeting data, but the service provider and its
+                            infrastructure may process standard network information needed to serve the request, such as
+                            IP address, request time, and request metadata.
                         </p>
                     </section>
 

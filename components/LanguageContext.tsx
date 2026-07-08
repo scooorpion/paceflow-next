@@ -44,8 +44,8 @@ const translations: Record<Language, Translations> = {
         gallery_title: '界面预览',
         gallery_desc: '每一个像素都经过精心打磨。',
         privacy_title: '你的数据，只属于你',
-        privacy_desc: 'Pace Flow 严格遵守隐私保护原则。我们没有服务器，不收集用户数据，不强制注册账号。所有的记账数据都安全地存储在你自己的设备上。',
-        stat_cloud: '云端收集',
+        privacy_desc: 'Pace Flow 严格遵守隐私保护原则。我们没有开发者服务器，不上传记账数据，不强制注册账号。所有的记账数据都安全地存储在你自己的设备上。',
+        stat_cloud: '云端记账数据',
         stat_offline: '离线可用',
         footer_slogan: '掌控消费节奏，做自己财富的主人。',
         footer_product: '产品',
@@ -62,7 +62,7 @@ const translations: Record<Language, Translations> = {
         lang_settings: '语言设置',
 
         /* Privacy Headers */
-        priv_updated: '最后更新：2026年7月6日',
+        priv_updated: '最后更新：2026年7月8日',
         priv_intro_title: '1. 简介',
         priv_data_title: '2. 数据使用',
         priv_not_collect_title: '3. 我们不收集的信息',
@@ -118,8 +118,8 @@ const translations: Record<Language, Translations> = {
         gallery_title: '介面預覽',
         gallery_desc: '每一個像素都經過精心打磨。',
         privacy_title: '你的數據，只屬於你',
-        privacy_desc: 'Pace Flow 嚴格遵守隱私保護原則。我們沒有服務器，不收集用戶數據，不強制註冊賬號。所有的記賬數據都安全地存儲在你自己的設備上。',
-        stat_cloud: '雲端收集',
+        privacy_desc: 'Pace Flow 嚴格遵守隱私保護原則。我們沒有開發者服務器，不上傳記賬數據，不強制註冊賬號。所有的記賬數據都安全地存儲在你自己的設備上。',
+        stat_cloud: '雲端記賬數據',
         stat_offline: '離線可用',
         footer_slogan: '掌控消費節奏，做自己財富的主人。',
         footer_product: '產品',
@@ -136,7 +136,7 @@ const translations: Record<Language, Translations> = {
         lang_settings: '語言設置',
 
         /* Privacy Headers */
-        priv_updated: '最後更新：2026年7月6日',
+        priv_updated: '最後更新：2026年7月8日',
         priv_intro_title: '1. 簡介',
         priv_data_title: '2. 數據使用',
         priv_not_collect_title: '3. 我們不收集的信息',
@@ -192,8 +192,8 @@ const translations: Record<Language, Translations> = {
         gallery_title: 'Interface Preview',
         gallery_desc: 'Every pixel is polished to perfection.',
         privacy_title: 'Your Data, Yours Alone',
-        privacy_desc: 'Pace Flow strictly adheres to privacy principles. We have no servers, collect no user data, and require no account. All data is stored safely on your device.',
-        stat_cloud: 'Cloud Collection',
+        privacy_desc: 'Pace Flow strictly adheres to privacy principles. We have no developer servers, do not upload budgeting data, and require no account. All budgeting data is stored safely on your device.',
+        stat_cloud: 'Cloud Budgeting Data',
         stat_offline: 'Offline Available',
         footer_slogan: 'Master your spending pace, be the master of your wealth.',
         footer_product: 'Product',
@@ -210,7 +210,7 @@ const translations: Record<Language, Translations> = {
         lang_settings: 'Language',
 
         /* Privacy Headers */
-        priv_updated: 'Last updated: July 6, 2026',
+        priv_updated: 'Last updated: July 8, 2026',
         priv_intro_title: '1. Introduction',
         priv_data_title: '2. Data Usage',
         priv_not_collect_title: '3. Information We Do NOT Collect',
