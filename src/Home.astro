@@ -32,6 +32,23 @@ const h = home[lang];
   </div>
 </section>
 <script>
+  const phones = document.querySelector<HTMLElement>('.phones');
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  if (phones) {
+    let last = -1;
+    const updatePhones = () => {
+      const distance = Math.min(window.innerHeight * .34, 320);
+      const progress = motion.matches ? Math.min(1, Math.max(0, window.scrollY / distance)) : 1;
+      if (progress === last) return;
+      last = progress;
+      phones.style.setProperty('--fold', String(1 - progress * progress * (3 - 2 * progress)));
+    };
+    updatePhones();
+    window.addEventListener('scroll', updatePhones, { passive: true });
+    window.addEventListener('resize', updatePhones);
+    motion.addEventListener('change', updatePhones);
+  }
+
   const buttons = document.querySelectorAll<HTMLButtonElement>('.copy button');
   const preview = document.querySelector<HTMLImageElement>('.panel .screen');
   const panel = document.querySelector<HTMLElement>('.panel');

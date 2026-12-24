@@ -20,24 +20,51 @@ h1{font-size:clamp(48px,6vw,96px);font-weight:730;letter-spacing:-.06em;line-hei
 .actions b{font-size:19px;margin-left:6px}
 .cta:hover,.mini:hover{background:#38383a}
 .landing main{overflow:hidden;position:relative;isolation:isolate}
-.phones{isolation:isolate;clip-path:inset(-35% -100vw 0)}
-.phones:before{content:"";position:absolute;inset:-35% -50vw 0;pointer-events:none;z-index:-1;overflow:hidden;background:radial-gradient(ellipse 42% 47% at 15% 100%,#e6e2ff,transparent),radial-gradient(ellipse 48% 50% at 85% 100%,#d6f6eb,transparent),linear-gradient(white 40%,#f4f6fa)}
-.phones{margin:72px auto 0;position:relative;width:min(80vw,1040px);height:min(40vw,530px)}
+.phones {
+  --fold: 0;
+  --angle: 10deg;
+  --overlap: 13%;
+  position: relative;
+  isolation: isolate;
+  width: min(80vw, 1040px, 110svh);
+  aspect-ratio: 10 / 7;
+  margin: 72px auto 0;
+}
+.phones::before {
+  content: "";
+  position: absolute;
+  inset: -10% calc(50% - 50vw) -10%;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 54% 47% at 15% 55%, #e6e2ff, transparent),
+    radial-gradient(ellipse 54% 47% at 85% 55%, #d6f6eb, transparent);
+}
 .device{position:relative;aspect-ratio:1350/2760}
 
 .frame{position:relative;display:block;width:100%;height:auto}
 
 .screen{position:absolute;left:5.33333%;top:2.5%;width:89.33333%;height:95%;border-radius:14.2% / 6.55%}
 
-.phones .device{position:absolute;top:17%;width:32.5%}
+.phones .device {
+  position: absolute;
+  top: 5%;
+  width: 30%;
+  transform-origin: top center;
+  transform: translate(calc(var(--side) * var(--fold) * var(--overlap)), calc(var(--fold) * 8%))
+             rotate(calc(-1 * var(--side) * var(--fold) * var(--angle)))
+             scale(calc(1 + var(--fold) * .09));
+}
+.phones .left { left: 0; --side: 1 }
+.phones .right { right: 0; --side: -1 }
+.phones .center {
+  width: 34%;
+  left: 33%;
+  top: 0;
+  z-index: 1;
+  transform: scale(calc(1 + var(--fold) * var(--zoom, .09)));
+}
 
-.phones .left{left:3%;transform:rotate(-10deg)}
-
-.phones .right{right:3%;transform:rotate(10deg)}
-
-.phones .center{width:35.6%;left:32.2%;top:0;z-index:1}
-
-.tour{width:min(90%,1080px);margin:110px auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:9%}
+.tour{width:min(90%,1080px);margin:clamp(64px, 8vw, 110px) auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:9%}
 .panel{border-radius:38px;background:#f1f3f6;display:grid;justify-items:center;padding:54px 0;transition:background .3s}
 .panel .device{width:55%;padding:0}
 h2{font-size:clamp(32px,3.4vw,54px);letter-spacing:-.05em;margin-bottom:36px}
@@ -61,9 +88,14 @@ h1{font-size:11vw}
 .intro p span{display:block}
 .actions{gap:18px}
 .actions>a+a{font-size:14px}
-.phones{width:157vw;margin:64px 0 0 -28.5vw;height:95vw}
-.phones .left{left:6%}
-.phones .right{right:6%}
+.phones {
+  width: min(90vw, 105svh);
+  aspect-ratio: 10 / 8.35;
+  margin-top: 44px;
+  --angle: 6deg;
+  --overlap: 7%;
+  --zoom: .25;
+}
 .tour{display:flex;flex-direction:column-reverse;margin:64px auto;gap:22px}
 .panel,.copy{width:100%}
 .panel{padding:38px 0;border-radius:26px}
