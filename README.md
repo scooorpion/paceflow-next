@@ -1,36 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pace Flow
 
-## Getting Started
+https://pace.xiaoo.me/
 
-First, run the development server:
+Astro static website. Use Node 24 and run `npm ci`, then `npm run dev`.
+Run `npm run check` and `npm run build` before publishing. Preview dist with `npm run preview`.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+English uses the root URL. Simplified and Traditional Chinese use /zh-CN/ and /zh-TW/. Japanese uses /ja/.
+Edit src/content.ts for localized copy and description.md for the original Chinese guide.
+Images in public/pace are exports of the v3 store screenshots and pine campaign.
+The main branch deployment publishes dist/ to Caddy.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deployment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Pull requests run checks and a production build. Updates to main deploy the build through
+the restricted PACE_SITE_DEPLOY_KEY. The server installs deploy/publish.py as
+/usr/local/bin/pace-publish. It switches the current symlink, checks the 16 HTML
+responses through Caddy and restores the previous build if a check fails.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Caddy imports /etc/caddy/sites.d/*.caddy. The Pace configuration in deploy/pace.caddy
+is loopback only while website registration is pending. Server configuration changes
+are separate from static content releases. Set PUBLIC_WEBSITE_ICP in repository
+variables to the approved website registration number before public launch.

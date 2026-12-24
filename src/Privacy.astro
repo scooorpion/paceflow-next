@@ -1,0 +1,186 @@
+---
+import { copy } from './content';
+interface Props { lang: "en" }
+const t = copy[Astro.props.lang];
+---
+
+<div>
+    <h1>{t.link_privacy}</h1>
+    <p>{t.priv_updated}</p>
+</div>
+
+<div>
+    <section>
+        <h2>{t.priv_intro_title}</h2>
+        <p>
+            Welcome to Pace Flow (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;). We are committed to protecting your privacy.
+            Pace Flow is an offline-first application — we operate no developer servers and do not
+            collect your budgeting data. Your budgeting data is stored on your device.
+        </p>
+        <p>
+            Some optional features require an internet connection, including in-app purchases via Apple
+            StoreKit, opening external links, reverse geocoding for currency suggestion, and exchange-rate
+            updates from a third-party exchange-rate provider. This website also uses Google Analytics
+            to understand aggregate website traffic.
+        </p>
+    </section>
+
+    <section>
+        <h2>{t.priv_data_title}</h2>
+        <p>
+            Pace Flow does not collect, transmit, or store your budgeting data on developer servers.
+            Transaction records, budgets, wallets, notes, and amounts stay on your device. Here&apos;s how
+            the app uses data:
+        </p>
+
+        <div>
+            <div>
+                <h3>Approximate Location (Optional)</h3>
+                <ul>
+                    <li><strong>Purpose:</strong> Detect your local currency when adding transactions</li>
+                    <li><strong>How it works:</strong> Used once in real-time, then immediately discarded</li>
+                    <li><strong>Storage:</strong> Not stored by us</li>
+                    <li><strong>Network:</strong> Apple may process location for reverse geocoding to determine your region; we do not send it to our servers (we have none)</li>
+                    <li><strong>Control:</strong> You can enable or disable this in Settings anytime</li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>Exchange Rate Requests</h3>
+                <ul>
+                    <li><strong>Purpose:</strong> Keep currency conversion rates current</li>
+                    <li><strong>How it works:</strong> The app may request exchange rates from a third-party exchange-rate provider</li>
+                    <li><strong>Data sent:</strong> Currency codes required for the rate request, such as base CNY and supported quote currencies</li>
+                    <li><strong>Data not sent:</strong> Your transactions, budgets, wallet names, notes, amounts, or account data</li>
+                    <li><strong>Fallback:</strong> If the request fails, Pace Flow uses locally cached or built-in exchange rates</li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>Website Analytics</h3>
+                <ul>
+                    <li><strong>Purpose:</strong> Understand aggregate traffic and usage of this website</li>
+                    <li><strong>Provider:</strong> Google Analytics</li>
+                    <li><strong>Data sent:</strong> Standard website analytics signals, such as page views, browser/device information, approximate location, and referral information</li>
+                    <li><strong>Data not sent:</strong> Your transactions, budgets, wallet names, notes, amounts, or account data</li>
+                    <li><strong>Control:</strong> You can use browser settings, content blockers, or Google&apos;s analytics opt-out tools to limit analytics</li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>Transaction Records</h3>
+                <ul>
+                    <li><strong>Purpose:</strong> Store your expense and income records</li>
+                    <li><strong>Storage:</strong> Stored 100% locally on your device using Apple&apos;s secure frameworks</li>
+                    <li><strong>Network:</strong> NEVER uploaded anywhere — we have no servers to upload to</li>
+                    <li><strong>Control:</strong> Delete the app to permanently remove all data</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>{t.priv_not_collect_title}</h2>
+        <p>We want to be clear about what we do not collect:</p>
+        <ul>
+            <li>
+
+                No account registration or login required
+            </li>
+            <li>
+
+                No email addresses or personal identifiers
+            </li>
+            <li>
+
+                No credit card numbers or payment details
+            </li>
+            <li>
+
+                No in-app usage analytics or budgeting activity tracking
+            </li>
+            <li>
+
+                No budgeting data shared with third parties
+            </li>
+            <li>
+
+                No cloud sync or server uploads
+            </li>
+            <li>
+
+                No internet connection required for core budgeting features
+            </li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>{t.priv_iap_title}</h2>
+        <p>
+            Pace Flow offers optional in-app purchases (subscriptions and lifetime access). All payment
+            processing is handled entirely by Apple through the App Store. We do not have access to your
+            payment information, credit card details, or billing address. For information about how Apple
+            handles your payment data, please refer to Apple&apos;s Privacy Policy.
+        </p>
+    </section>
+
+    <section>
+        <h2>{t.priv_storage_title}</h2>
+        <p>
+            All your data is stored locally on your device using Apple&apos;s secure data storage frameworks
+            (SwiftData). Your data is protected by your device&apos;s built-in security features, including Face
+            ID, Touch ID, or passcode protection.
+        </p>
+        <p>
+            Because Pace Flow has no developer servers, we do not receive your budgeting data. Optional
+            Apple services (for example, StoreKit purchases or reverse geocoding) may make network
+            connections to Apple. Exchange-rate updates may make network connections to a third-party
+            exchange-rate provider. Website visits may make network connections to Google Analytics.
+            These requests do not include your budgeting data, but the service provider and its
+            infrastructure may process standard network information needed to serve the request, such as
+            IP address, request time, and request metadata.
+        </p>
+    </section>
+
+    <section>
+        <h2>{t.priv_delete_title}</h2>
+        <p>Since all data is stored locally on your device:</p>
+        <ul>
+            <li>To delete all data: Simply delete the Pace Flow app from your device</li>
+            <li>To delete specific records: Use the app&apos;s built-in delete function</li>
+        </ul>
+        <p>
+            We do not retain any copies of your data, so once deleted from your device, it is permanently
+            gone.
+        </p>
+    </section>
+
+    <section>
+        <h2>{t.priv_kids_title}</h2>
+        <p>
+            Pace Flow does not collect any personal information from any users, including children. Since
+            the app does not require accounts or collect personal data, it is safe for users of all ages.
+        </p>
+    </section>
+
+    <section>
+        <h2>{t.priv_changes_title}</h2>
+        <p>
+            We may update this Privacy Policy from time to time. Any changes will be reflected with an
+            updated &quot;Last updated&quot; date at the top of this policy. We encourage you to review this policy
+            periodically.
+        </p>
+    </section>
+
+    <section>
+        <h2>{t.priv_contact_title}</h2>
+        <p>
+            If you have any questions about this Privacy Policy or our privacy practices, please contact us
+            at: <a href="mailto:scooomaker@outlook.com">scooomaker@outlook.com</a>
+        </p>
+    </section>
+
+    <section>
+        <p>{t.priv_thanks}</p>
+    </section>
+</div>

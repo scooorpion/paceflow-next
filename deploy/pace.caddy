@@ -1,0 +1,6 @@
+http://127.0.0.1:9081 {
+    bind 127.0.0.1
+    root * /var/www/pace/releases/current
+    encode gzip
+    file_server
+}

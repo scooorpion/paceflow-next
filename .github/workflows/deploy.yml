@@ -1,70 +1,58 @@
-name: Deploy Pace Flow
-
+name: Pace Flow
 on:
+  pull_request:
+    branches: [main]
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
-concurrency:
-  group: paceflow-production
-  cancel-in-progress: true
-
-env:
-  DEPLOY_HOST: 124.221.155.57
-  DEPLOY_USER: ubuntu
-  DEPLOY_STAGE_DIR: /home/ubuntu/paceflow-out
-  DEPLOY_WEB_ROOT: /var/www/paceflow
+permissions:
+  contents: read
 
 jobs:
-  deploy:
-    name: Build and deploy
+  build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+        env:
+          PUBLIC_WEBSITE_ICP: ${{ vars.PUBLIC_WEBSITE_ICP }}
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: website
+          path: dist/
+          if-no-files-found: error
+          retention-days: 3
 
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Lint
-        run: npm run lint
-
-      - name: Build static site
-        run: npm run build
-
-      - name: Install SSH key
-        shell: bash
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    concurrency: paceflow-production
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: website
+          path: dist
+      - name: Publish to Caddy
+        env:
+          DEPLOY_KEY: ${{ secrets.PACE_SITE_DEPLOY_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          install -m 700 -d ~/.ssh
-          printf '%s\n' "${{ secrets.PACEFLOW_SSH_PRIVATE_KEY }}" > ~/.ssh/paceflow_deploy_key
-          chmod 600 ~/.ssh/paceflow_deploy_key
-          printf '%s\n' '124.221.155.57 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGiKeFP7KLBrmXP+LZuPjA4DdKxHDPaRw+V4SQJ7i4i1' > ~/.ssh/known_hosts
-
-      - name: Upload static files
-        shell: bash
-        run: |
-          set -euo pipefail
-          rsync -az --delete \
-            -e "ssh -i ~/.ssh/paceflow_deploy_key -o IdentitiesOnly=yes" \
-            out/ "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_STAGE_DIR}/"
-
-      - name: Publish on server
-        shell: bash
-        run: |
-          set -euo pipefail
-          ssh -i ~/.ssh/paceflow_deploy_key -o IdentitiesOnly=yes "${DEPLOY_USER}@${DEPLOY_HOST}" \
-            "set -euo pipefail
-             sudo mkdir -p '${DEPLOY_WEB_ROOT}'
-             sudo rsync -a --delete '${DEPLOY_STAGE_DIR}/' '${DEPLOY_WEB_ROOT}/'
-             sudo chown -R root:root '${DEPLOY_WEB_ROOT}'
-             sudo caddy validate --config /etc/caddy/Caddyfile
-             sudo systemctl reload caddy"
+          if [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" != "$GITHUB_SHA" ]]; then
+            echo "A newer commit is on main. Skipping stale deployment."
+            exit 0
+          fi
+          install -dm700 ~/.ssh
+          umask 077
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/pace
+          printf '%s\n' '124.221.155.57 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIgXa05XdrqDfL/uryf0kUnqWHX/h1s4oUoV95Z2YTUg' > ~/.ssh/known_hosts
+          tar -C dist -czf - . | ssh -T -o BatchMode=yes -o ConnectTimeout=15 -o StrictHostKeyChecking=yes -i ~/.ssh/pace paceweb@124.221.155.57

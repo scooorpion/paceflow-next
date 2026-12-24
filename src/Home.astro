@@ -1,0 +1,52 @@
+---
+import { home, type Locale } from './content';
+import Phone from './Phone.astro';
+interface Props { lang: Locale; store: string }
+const {lang,store} = Astro.props;
+const h = home[lang];
+---
+<section class="intro">
+  <h1>{h.title}</h1>
+  <p>{h.lead} <span>{h.sub}</span></p>
+  <div class="actions">
+    <a class="cta" href={store}>
+<svg viewBox="0 0 24 24" width="30" fill="currentColor" aria-hidden="true">
+              <path d="M17.05 12.54c.03 3.27 2.87 4.36 2.9 4.38-.03.08-.45 1.55-1.5 3.07-.9 1.32-1.84 2.63-3.32 2.66-1.45.03-1.92-.86-3.58-.86-1.67 0-2.19.83-3.56.89-1.43.05-2.52-1.43-3.43-2.74C2.7 17.25 1.28 12.35 3.19 9.03a5.32 5.32 0 0 1 4.5-2.73c1.4-.03 2.72.94 3.57.94.86 0 2.47-1.16 4.16-.99.7.03 2.7.28 3.98 2.16-.1.06-2.38 1.39-2.35 4.13ZM14.32 4.47c.76-.92 1.28-2.2 1.14-3.47-1.1.04-2.44.73-3.23 1.65-.7.81-1.33 2.12-1.17 3.36 1.23.1 2.49-.62 3.26-1.54Z"/>
+            </svg>      {h.cta}
+    </a>
+    <a href="#tour">{h.explore}<b>↓</b></a>
+  </div>
+</section>
+<div class="phones">
+  {['center','left','right'].map((position,index) =>
+    <Phone {lang} {position} {index} alt={h.items[index][0]} />)}
+</div>
+<section class="tour" id="tour">
+  <div class="panel"><Phone {lang} index={0} alt={h.items[0][0]} /></div>
+  <div class="copy">
+    <h2>{h.heading}</h2>
+    {h.items.map(([name,text],i) => <>
+      <button aria-controls={'info-'+i} aria-expanded={i===0?'true':'false'} data-src={`/pace/${lang}${i}.webp`}>{name}</button>
+      <p id={'info-'+i} hidden={i!==0}>{text}</p>
+    </>)}
+  </div>
+</section>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.copy button');
+  const preview = document.querySelector<HTMLImageElement>('.panel .screen');
+  const panel = document.querySelector<HTMLElement>('.panel');
+  buttons.forEach((button,i) => button.addEventListener('click', () => {
+    if (button.getAttribute("aria-expanded") === "true" || !preview || !panel || !button.dataset.src) return;
+    buttons.forEach(tab => {
+      tab.setAttribute('aria-expanded',String(tab === button));
+      const info = document.getElementById(tab.getAttribute('aria-controls') ?? '');
+      if (info) info.hidden = tab !== button;
+    });
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      preview.animate([{opacity: .4}, {opacity: 1}], {duration: 260, easing: 'ease-out'});
+    }
+    preview.src = button.dataset.src;
+    preview.alt = button.innerText;
+    panel.style.background = ['#f1f3f6','#eeeaff','#fff2ec','#e1f6f4'][i];
+  }));
+</script>
