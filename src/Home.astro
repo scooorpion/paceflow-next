@@ -26,7 +26,7 @@ const h = home[lang];
   <div class="copy">
     <h2>{h.heading}</h2>
     {h.items.map(([name,text],i) => <>
-      <button aria-controls={'info-'+i} aria-expanded={i===0?'true':'false'} data-src={`/pace/${lang}${i}.webp`}>{name}</button>
+      <button aria-controls={'info-'+i} aria-expanded={i===0?'true':'false'} data-src={`${import.meta.env.BASE_URL}pace/${lang}${i}.webp`}>{name}</button>
       <p id={'info-'+i} hidden={i!==0}>{text}</p>
     </>)}
   </div>

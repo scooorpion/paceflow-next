@@ -15,7 +15,7 @@ const t = copy[Astro.props.lang];
         <p>
             Welcome to Pace Flow (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;). We are committed to protecting your privacy.
             Pace Flow is an offline-first application — we operate no developer servers and do not
-            collect your budgeting data. Your budgeting data is stored on your device.
+            collect your budgeting data. Your ledger is stored locally and, if you enable sync, in your private iCloud database.
         </p>
         <p>
             Some optional features require an internet connection, including in-app purchases via Apple
@@ -71,9 +71,9 @@ const t = copy[Astro.props.lang];
                 <h3>Transaction Records</h3>
                 <ul>
                     <li><strong>Purpose:</strong> Store your expense and income records</li>
-                    <li><strong>Storage:</strong> Stored 100% locally on your device using Apple&apos;s secure frameworks</li>
-                    <li><strong>Network:</strong> NEVER uploaded anywhere — we have no servers to upload to</li>
-                    <li><strong>Control:</strong> Delete the app to permanently remove all data</li>
+                    <li><strong>Storage:</strong> Local SwiftData storage and optional private iCloud storage</li>
+                    <li><strong>Network:</strong> If enabled, iCloud syncs transactions, notes, wallets, transfers, import details, categories and budget settings.</li>
+                    <li><strong>Control:</strong> Turn off iCloud Sync in Settings to stop syncing this device.</li>
                 </ul>
             </div>
         </div>
@@ -105,7 +105,7 @@ const t = copy[Astro.props.lang];
             </li>
             <li>
 
-                No cloud sync or server uploads
+                No uploads of your ledger to developer servers
             </li>
             <li>
 
@@ -127,7 +127,7 @@ const t = copy[Astro.props.lang];
     <section>
         <h2>{t.priv_storage_title}</h2>
         <p>
-            All your data is stored locally on your device using Apple&apos;s secure data storage frameworks
+            Your local ledger is stored on your device using Apple&apos;s secure data storage frameworks
             (SwiftData). Your data is protected by your device&apos;s built-in security features, including Face
             ID, Touch ID, or passcode protection.
         </p>
@@ -144,15 +144,9 @@ const t = copy[Astro.props.lang];
 
     <section>
         <h2>{t.priv_delete_title}</h2>
-        <p>Since all data is stored locally on your device:</p>
-        <ul>
-            <li>To delete all data: Simply delete the Pace Flow app from your device</li>
-            <li>To delete specific records: Use the app&apos;s built-in delete function</li>
-        </ul>
-        <p>
-            We do not retain any copies of your data, so once deleted from your device, it is permanently
-            gone.
-        </p>
+        <p>Delete individual records in the app. When sync is on, deletions sync to your other devices.
+            Turning off sync or deleting the app does not delete your iCloud data. Manage it in iCloud settings.
+            Local backups are separate from the synced ledger.</p>
     </section>
 
     <section>

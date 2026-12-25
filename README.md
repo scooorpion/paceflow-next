@@ -21,3 +21,5 @@ Caddy imports /etc/caddy/sites.d/*.caddy. The Pace configuration in deploy/pace.
 is loopback only while website registration is pending. Server configuration changes
 are separate from static content releases. Set PUBLIC_WEBSITE_ICP in repository
 variables to the approved website registration number before public launch.
+
+GitHub Pages builds with PACE_PAGES=1 and publishes pages-dist/ to the pace/ directory of scooorpion.github.io using PACE_PAGES_KEY. The deploy key is restricted to the public site repository.

@@ -23,6 +23,17 @@ jobs:
       - run: npm run build
         env:
           PUBLIC_WEBSITE_ICP: ${{ vars.PUBLIC_WEBSITE_ICP }}
+      - name: Build GitHub Pages edition
+        run: npm run build
+        env:
+          PACE_PAGES: '1'
+      - uses: actions/upload-artifact@v7.0.2
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: pace-pages
+          path: pages-dist/
+          if-no-files-found: error
+          retention-days: 3
       - uses: actions/upload-artifact@v7.0.2
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
@@ -56,3 +67,36 @@ jobs:
           printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/pace
           printf '%s\n' '124.221.155.57 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIgXa05XdrqDfL/uryf0kUnqWHX/h1s4oUoV95Z2YTUg' > ~/.ssh/known_hosts
           tar -C dist -czf - . | ssh -T -o BatchMode=yes -o ConnectTimeout=15 -o StrictHostKeyChecking=yes -i ~/.ssh/pace paceweb@124.221.155.57
+
+  pages:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    concurrency: paceflow-pages
+    steps:
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: pace-pages
+          path: pages-dist
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: scooorpion/scooorpion.github.io
+          ref: main
+          path: published
+          ssh-key: ${{ secrets.PACE_PAGES_KEY }}
+      - name: Publish only the Pace subtree
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" != "$GITHUB_SHA" ]]; then
+            exit 0
+          fi
+          test -s pages-dist/index.html
+          rsync -a --delete pages-dist/ published/pace/
+          cd published
+          git add -- pace
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Publish Pace Flow from $GITHUB_SHA"
+            git push origin HEAD:main
+          fi

@@ -4,6 +4,6 @@ interface Props { lang: Locale; index: number; alt: string; position?: string }
 const {lang,index,alt,position} = Astro.props;
 ---
 <div class:list={['device',position]}>
-  <img class="screen" src={`/pace/${lang}${index}.webp`} alt={alt}/>
-  <img class="frame" src="/pace/iphone-18-pro.png" width="1350" height="2760" alt="" />
+  <img class="screen" src={`${import.meta.env.BASE_URL}pace/${lang}${index}.webp`} alt={alt}/>
+  <img class="frame" src={import.meta.env.BASE_URL + "pace/iphone-18-pro.png"} width="1350" height="2760" alt="" />
 </div>

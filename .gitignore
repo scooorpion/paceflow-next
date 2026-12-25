@@ -42,3 +42,5 @@ next-env.d.ts
 
 /.astro/
 /dist/
+
+/pages-dist/
