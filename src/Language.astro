@@ -1,0 +1,88 @@
+---
+import type { Locale } from './content';
+interface Props { lang: Locale; page: string }
+const {lang, page} = Astro.props;
+---
+<aside class="language-note" hidden>
+  <span></span> <a></a>
+  <button type="button">×</button>
+</aside>
+<script is:inline define:vars={{lang, page, root: import.meta.env.BASE_URL}}>
+  (() => {
+    const messages = {
+      en: ['This page is available in English.', 'Switch to English', 'Dismiss'],
+      'zh-CN': ['此页面提供简体中文版。', '切换到简体中文', '关闭'],
+      'zh-TW': ['此頁面提供繁體中文版。', '切換到繁體中文', '關閉'],
+      ja: ['このページは日本語でもご覧いただけます。', '日本語に切り替える', '閉じる'],
+    };
+    function detect() {
+      for (const tag of navigator.languages?.length ? navigator.languages : [navigator.language]) {
+        const code = tag.toLowerCase();
+        if (/^zh(-|$)/.test(code)) {
+          if (code.includes('-hans')) return 'zh-CN';
+          return /-(hant|tw|hk|mo)\b/.test(code) ? 'zh-TW' : 'zh-CN';
+        }
+        if (/^ja(-|$)/.test(code)) return 'ja';
+        if (/^en(-|$)/.test(code)) return 'en';
+      }
+      const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (/Shanghai|Chongqing|Urumqi|Harbin|Beijing/.test(zone)) return 'zh-CN';
+      if (/Taipei|Hong_Kong|Macau|Macao/.test(zone)) return 'zh-TW';
+      if (zone === 'Asia/Tokyo') return 'ja';
+      return 'en';
+    }
+
+    const key = 'pace-flow-language';
+    const dismissed = key + '-dismissed';
+    function read(name) {
+      try { return localStorage.getItem(name); } catch { return null; }
+    }
+    function save(name, value) {
+      try { localStorage.setItem(name, value); } catch {}
+    }
+    const suffix = location.search + location.hash;
+    document.addEventListener('change', event => {
+      if (!event.target.matches('footer select')) return;
+      const option = event.target.selectedOptions[0];
+      save(key, option.lang);
+      save(dismissed, '');
+      location.assign(option.value + location.search + location.hash);
+    });
+
+    const preference = read(key);
+    const target = Object.hasOwn(messages, preference) ? preference : detect();
+    if (target === lang) return;
+    const url = root + (target === 'en' ? '' : target + '/') + (page ? page + '/' : '');
+    if (!page && lang === 'en') {
+      location.replace(url + suffix);
+      return;
+    }
+    if (read(dismissed) === target) return;
+
+    const note = document.querySelector('.language-note');
+    const [text, action, close] = messages[target];
+    note.lang = target;
+    note.querySelector('span').textContent = text;
+    const link = note.querySelector('a');
+    link.href = url + suffix;
+    link.textContent = action;
+    link.onclick = () => save(key, target);
+    const button = note.querySelector('button');
+    button.setAttribute('aria-label', close);
+    button.onclick = () => {
+      save(dismissed, target);
+      note.hidden = true;
+    };
+    note.hidden = false;
+  })();
+</script>
+<style>
+  .language-note { position:relative; background:#f4f5f6; color:#626368; text-align:center; padding:11px 42px; font-size:13px; line-height:1.5 }
+  .language-note a { font-weight:500; color:#17191c; text-decoration:underline; text-underline-offset:3px }
+  .language-note button { position:absolute; inset:0 3% 0 auto; padding:0; width:36px; border:none; color:inherit; text-align:center; font:20px system-ui }
+  .language-note button::after { content:none }
+  @media(prefers-color-scheme:dark){
+    :global(body:not(.landing)) .language-note { background:#163232; color:#c8d6d6 }
+    :global(body:not(.landing)) .language-note a { color:white }
+  }
+</style>
